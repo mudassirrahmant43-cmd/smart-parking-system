@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Precision Parking | Smart Parking Management System</title>
+    <meta name="description" content="Share your parking challenges and help shape the future of campus mobility. Select your role and submit your requirements." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Styles -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <style>
+        /* Page-specific: Survey Form */
+        .hero-section { margin-bottom: 3rem; }
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--on-surface);
+            margin-bottom: 1rem;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-headline);
+        }
+        .hero-description {
+            color: var(--on-surface-variant);
+            max-width: 42rem;
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+        .survey-card {
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+        .survey-card .card-body {
+            padding: 2rem;
+        }
+        @media (min-width: 768px) {
+            .survey-card .card-body {
+                padding: 3rem;
+            }
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .form-grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .dynamic-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .dynamic-section.visible {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .submit-area {
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .submit-note {
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+            opacity: 0.6;
+            font-style: italic;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+            max-width: 56rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .info-cards {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+        .info-card {
+            background-color: var(--surface-container-low);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .info-card h3 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .info-card p {
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+            line-height: 1.6;
+        }
+        .info-card-icon {
+            position: absolute;
+            right: -2rem;
+            bottom: -2rem;
+            opacity: 0.08;
+            font-size: 7.5rem;
+            font-variation-settings: 'FILL' 1;
+            transition: transform 0.5s ease;
+        }
+        .info-card:hover .info-card-icon {
+            transform: scale(1.1);
+        }
+        .info-card-badge {
+            background-color: rgba(0, 83, 220, 0.06);
+            border: 2px solid rgba(0, 83, 220, 0.05);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .info-card-badge .material-symbols-outlined {
+            color: var(--primary);
+            font-size: 1.875rem;
+            margin-bottom: 0.5rem;
+        }
+        .info-card-badge .badge-label {
+            font-size: 0.625rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--primary);
+        }
+        .info-card-badge .badge-text {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top App Bar -->
+    <header class="app-bar">
+        <div class="app-bar-inner">
+            <div class="app-bar-brand">
+                <span class="material-symbols-outlined">local_parking</span>
+                <h1>Precision Parking</h1>
+            </div>
+            <div class="app-bar-actions">
+                <a href="/admin" class="app-bar-link hide-mobile">Admin</a>
+                <div class="app-bar-avatar">
+                    <span class="material-symbols-outlined" style="color: var(--on-surface-variant);">person</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container-md" style="padding-top: 2.5rem; padding-bottom: 8rem;">
+        <!-- Hero Section -->
+        <section class="hero-section fade-in">
+            <h2 class="hero-title text-headline">Smart Parking Management System</h2>
+            <p class="hero-subtitle">Requirements Collection Form</p>
+            <p class="hero-description">Your input is vital in shaping the future of campus mobility. Please select your role and share your parking-related problems and suggestions.</p>
+        </section>
+
+        <!-- Survey Card -->
+        <div class="survey-card card fade-in-delay" id="surveyCard">
+            <!-- Filament Progress -->
+            <div class="filament-partial" id="progressBar" style="width: 25%;"></div>
+
+            <div class="card-body" style="display: flex; flex-direction: column; gap: 2.5rem;">
+                <!-- Role Selection -->
+                <div>
+                    <label class="form-label" style="text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Select Your Role</label>
+                    <div class="role-chips" id="roleChips">
+                        <button type="button" class="role-chip active" data-role="Student" id="chip-student">
+                            <span class="material-symbols-outlined">school</span>
+                            <span>Student</span>
+                        </button>
+                        <button type="button" class="role-chip" data-role="Faculty" id="chip-faculty">
+                            <span class="material-symbols-outlined">co_present</span>
+                            <span>Faculty</span>
+                        </button>
+                        <button type="button" class="role-chip" data-role="Visitor" id="chip-visitor">
+                            <span class="material-symbols-outlined">explore</span>
+                            <span>Visitor</span>
+                        </button>
+                        <button type="button" class="role-chip" data-role="University Staff" id="chip-staff">
+                            <span class="material-symbols-outlined">badge</span>
+                            <span>University Staff</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Form Sections -->
+                <form id="surveyForm" novalidate>
+                    <input type="hidden" id="selectedRole" name="role" value="Student" />
+
+                    <!-- Student Particulars -->
+                    <div class="dynamic-section visible" id="section-student">
+                        <div class="section-header">
+                            <div class="section-bar"></div>
+                            <h3 class="section-title text-headline">Student Particulars</h3>
+                        </div>
+                        <div class="form-grid form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="student-name">Full Name</label>
+                                <input type="text" class="form-input" id="student-name" placeholder="e.g. Alex Johnson" required />
+                                <p class="form-error">Please enter your full name</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="student-id">Student ID</label>
+                                <input type="text" class="form-input" id="student-id" placeholder="e.g. STU-2024-001" required />
+                                <p class="form-error">Please enter your student ID</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="student-department">Department</label>
+                            <select class="form-select" id="student-department" required>
+                                <option value="">Select your department</option>
+                                <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Software Engineering">Software Engineering</option>
+                                <option value="Business Administration">Business Administration</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                <option value="Architecture">Architecture</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <p class="form-error">Please select your department</p>
+                        </div>
+                    </div>
+
+                    <!-- Faculty Particulars -->
+                    <div class="dynamic-section" id="section-faculty">
+                        <div class="section-header">
+                            <div class="section-bar"></div>
+                            <h3 class="section-title text-headline">Faculty Particulars</h3>
+                        </div>
+                        <div class="form-grid form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="faculty-name">Full Name</label>
+                                <input type="text" class="form-input" id="faculty-name" placeholder="e.g. Dr. Sarah Chen" required />
+                                <p class="form-error">Please enter your full name</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="faculty-subject">Subject</label>
+                                <input type="text" class="form-input" id="faculty-subject" placeholder="e.g. Software Engineering" required />
+                                <p class="form-error">Please enter your subject</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visitor Particulars -->
+                    <div class="dynamic-section" id="section-visitor">
+                        <div class="section-header">
+                            <div class="section-bar"></div>
+                            <h3 class="section-title text-headline">Visitor Information</h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="visitor-name">Full Name</label>
+                            <input type="text" class="form-input" id="visitor-name" placeholder="e.g. Marcus Williams" required />
+                            <p class="form-error">Please enter your full name</p>
+                        </div>
+                    </div>
+
+                    <!-- University Staff Particulars -->
+                    <div class="dynamic-section" id="section-staff">
+                        <div class="section-header">
+                            <div class="section-bar"></div>
+                            <h3 class="section-title text-headline">Staff Information</h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="staff-name">Full Name</label>
+                            <input type="text" class="form-input" id="staff-name" placeholder="e.g. Jordan Smith" required />
+                            <p class="form-error">Please enter your full name</p>
+                        </div>
+                    </div>
+
+                    <!-- Parking Experience (shared) -->
+                    <div style="margin-top: 2.5rem;">
+                        <div class="section-header">
+                            <div class="section-bar"></div>
+                            <h3 class="section-title text-headline">Parking Experience</h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="parking-problems">Parking Problems</label>
+                            <textarea class="form-textarea" id="parking-problems" placeholder="Describe the challenges you face while parking on campus..." rows="4" required></textarea>
+                            <p class="form-error">Please describe the parking problems you face</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="suggested-solutions">Suggested Solutions</label>
+                            <textarea class="form-textarea" id="suggested-solutions" placeholder="How can we improve the parking management system?" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="submit-area">
+                        <button type="submit" class="btn btn-primary btn-primary-lg btn-block" id="submitBtn" style="max-width: 400px;">
+                            <span id="submitText">Submit Requirements</span>
+                            <span id="submitSpinner" class="spinner" style="display: none;"></span>
+                        </button>
+                        <p class="submit-note">All data is used for academic research purposes only.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-cards fade-in-delay-2">
+            <div class="info-card">
+                <div style="position: relative; z-index: 1;">
+                    <h3>Why your input matters?</h3>
+                    <p>Your feedback directly shapes the AI-driven allocation algorithm and real-time sensor placement in the new parking decks.</p>
+                </div>
+                <span class="material-symbols-outlined info-card-icon">analytics</span>
+            </div>
+            <div class="info-card-badge">
+                <span class="material-symbols-outlined">verified</span>
+                <p class="badge-label">Confidential</p>
+                <p class="badge-text">Anonymized for research purposes.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-brand">Developed for Software Requirements Engineering Project</p>
+                <p class="footer-copy">© 2024 Precision Sanctuary. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Help Center</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner spinner-primary"></div>
+        <p id="loadingText">Submitting your response...</p>
+    </div>
+
+    <script src="/js/form.js"></script>
+</body>
+</html>

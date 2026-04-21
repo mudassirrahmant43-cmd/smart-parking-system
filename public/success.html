@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submission Successful | Precision Sanctuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="/css/style.css" rel="stylesheet" />
+    <style>
+        body { display: flex; flex-direction: column; min-height: 100dvh; }
+        .success-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .success-card-outer {
+            width: 100%; max-width: 28rem; background: var(--surface-container-low);
+            border-radius: var(--radius-xl); padding: 4px; position: relative; overflow: hidden;
+        }
+        .success-filament { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary), var(--tertiary)); }
+        .success-card-inner {
+            background: var(--surface-container-lowest); border-radius: calc(var(--radius-xl) - 2px);
+            padding: 2rem 2rem 2.5rem; text-align: center; box-shadow: var(--shadow-ambient);
+        }
+        @media (min-width: 768px) { .success-card-inner { padding: 3rem; } }
+        .success-icon-wrap { margin-bottom: 2.5rem; position: relative; display: inline-block; }
+        .success-icon-decor {
+            position: absolute; top: -1rem; right: -1rem; width: 3rem; height: 3rem;
+            background: var(--secondary-container); border-radius: 50%; opacity: 0.3;
+        }
+        .success-icon-circle {
+            width: 6rem; height: 6rem; background: var(--surface-container);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+        .success-icon-circle .material-symbols-outlined {
+            font-size: 3.75rem; color: var(--primary);
+            font-variation-settings: 'FILL' 1;
+        }
+        .success-title { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1rem; }
+        .success-desc {
+            color: var(--on-surface-variant); font-size: 1.125rem; line-height: 1.6;
+            max-width: 280px; margin: 0 auto 2.5rem;
+        }
+        .success-actions { display: flex; flex-direction: column; gap: 1rem; }
+        .success-ref {
+            margin-top: 3rem; padding: 1rem; background: var(--surface-container-low);
+            border-radius: var(--radius-xl); display: flex; align-items: center;
+            justify-content: center; gap: 0.5rem;
+        }
+        .success-ref .material-symbols-outlined { font-size: 0.875rem; color: var(--on-surface-variant); opacity: 0.6; }
+        .success-ref span:last-child {
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.15em; color: var(--on-surface-variant); opacity: 0.6;
+        }
+        .success-footer {
+            background: var(--surface-dim); padding: 2rem; margin-top: auto;
+        }
+        .success-footer-inner {
+            max-width: 1280px; margin: 0 auto; display: flex;
+            flex-direction: column; align-items: center; gap: 1.5rem; text-align: center;
+        }
+        @media (min-width: 768px) {
+            .success-footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+        }
+        .success-footer-brand { display: flex; align-items: center; gap: 0.5rem; }
+        .success-footer-brand-icon {
+            width: 2rem; height: 2rem; background: var(--primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .success-footer-brand-icon .material-symbols-outlined { color: white; font-size: 0.875rem; }
+        .success-footer-copy {
+            font-size: 0.75rem; color: var(--on-surface-variant); font-weight: 500;
+            text-transform: uppercase; letter-spacing: 0.15em;
+        }
+
+        @keyframes checkBounce {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .check-animate { animation: checkBounce 0.5s ease-out 0.2s both; }
+
+        .drive-status {
+            margin-top: 1rem; padding: 0.75rem 1rem; border-radius: var(--radius-xl);
+            font-size: 0.8125rem; font-weight: 500; display: flex; align-items: center;
+            gap: 0.5rem; justify-content: center;
+        }
+        .drive-status.uploaded { background: rgba(16,185,129,0.08); color: #059669; }
+        .drive-status.pending { background: rgba(0,83,220,0.08); color: var(--primary); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-bar">
+        <div class="app-bar-inner">
+            <div class="app-bar-brand" style="cursor:pointer;" onclick="location.href='/'">
+                <span class="material-symbols-outlined">local_parking</span>
+                <h1>Precision Sanctuary</h1>
+            </div>
+            <div class="app-bar-avatar">
+                <span class="material-symbols-outlined" style="color:var(--on-surface-variant);">person</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="success-main">
+        <div class="success-card-outer fade-in">
+            <div class="success-filament"></div>
+            <div class="success-card-inner">
+                <div class="success-icon-wrap check-animate">
+                    <div class="success-icon-decor"></div>
+                    <div class="success-icon-circle">
+                        <span class="material-symbols-outlined">check_circle</span>
+                    </div>
+                </div>
+                <h1 class="success-title text-headline">Thank you!</h1>
+                <p class="success-desc">Your response has been recorded. Our parking intelligence team will review your entry shortly.</p>
+
+                <div class="drive-status" id="driveStatus" style="display:none;"></div>
+
+                <div class="success-actions">
+                    <a href="/" class="btn btn-primary btn-block">
+                        <span>Go Back</span>
+                        <span class="material-symbols-outlined" style="font-size:1.125rem;">arrow_forward</span>
+                    </a>
+                    <a href="/" class="btn btn-secondary btn-block">Submit Another Response</a>
+                </div>
+                <div class="success-ref">
+                    <span class="material-symbols-outlined">verified</span>
+                    <span id="refId">Reference ID: #PS-0000-X</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="success-footer">
+        <div class="success-footer-inner">
+            <div class="success-footer-brand">
+                <div class="success-footer-brand-icon">
+                    <span class="material-symbols-outlined">local_parking</span>
+                </div>
+                <span class="text-headline" style="font-weight:700;">Precision Sanctuary</span>
+            </div>
+            <p class="success-footer-copy">Automated Smart Survey Protocol © 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Read URL params for submission details
+        const params = new URLSearchParams(window.location.search);
+        const fileName = params.get('file');
+        const driveUploaded = params.get('drive') === 'true';
+
+        // Generate reference ID
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let refCode = 'PS-';
+        for (let i = 0; i < 4; i++) refCode += chars[Math.floor(Math.random() * chars.length)];
+        refCode += '-' + chars[Math.floor(Math.random() * chars.length)];
+        document.getElementById('refId').textContent = 'Reference ID: #' + refCode;
+
+        // Show drive upload status
+        const driveStatus = document.getElementById('driveStatus');
+        if (fileName) {
+            driveStatus.style.display = 'flex';
+            if (driveUploaded) {
+                driveStatus.className = 'drive-status uploaded';
+                driveStatus.innerHTML = '<span class="material-symbols-outlined" style="font-size:1rem;">cloud_done</span> Uploaded to Google Drive';
+            } else {
+                driveStatus.className = 'drive-status pending';
+                driveStatus.innerHTML = '<span class="material-symbols-outlined" style="font-size:1rem;">cloud_upload</span> Drive upload pending (admin login needed)';
+            }
+        }
+    </script>
+</body>
+</html>

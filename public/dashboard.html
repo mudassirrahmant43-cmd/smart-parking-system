@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Smart Parking Pro</title>
+    <meta name="description" content="Admin dashboard for managing parking requirement submissions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="/css/style.css" rel="stylesheet" />
+    <style>
+        .dash-layout { display: flex; min-height: 100dvh; }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed; left: 0; top: 0; height: 100vh; width: 280px;
+            background-color: var(--surface-container-low); display: flex;
+            flex-direction: column; padding: 1.5rem 0; z-index: 50;
+            border-radius: 0 1.5rem 1.5rem 0;
+            box-shadow: 12px 0 32px rgba(44,52,55,0.04);
+        }
+        .sidebar-brand { padding: 0 2rem; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        .sidebar-brand-icon {
+            width: 2.5rem; height: 2.5rem; border-radius: var(--radius-xl);
+            background: var(--gradient-primary); display: flex; align-items: center;
+            justify-content: center; color: white;
+        }
+        .sidebar-brand h1 { font-size: 1.25rem; font-weight: 900; color: var(--primary); letter-spacing: -0.05em; }
+        .sidebar-brand p { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--on-surface-variant); font-weight: 700; }
+
+        .sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; }
+        .sidebar-link {
+            display: flex; align-items: center; gap: 1rem; margin: 0 1rem; padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-full); color: var(--on-surface); font-weight: 500;
+            font-family: var(--font-headline); transition: all 0.2s; text-decoration: none; border: none;
+            background: none; cursor: pointer; font-size: 0.9375rem; width: calc(100% - 2rem);
+        }
+        .sidebar-link:hover { background-color: rgba(255,255,255,0.5); }
+        .sidebar-link.active { background: var(--gradient-primary); color: white; font-weight: 600; }
+
+        .sidebar-user {
+            margin: 0 1rem; padding: 1rem; border-radius: 1rem;
+            background: var(--surface-container-lowest); display: flex;
+            align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .sidebar-user img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; }
+        .sidebar-user-info { overflow: hidden; }
+        .sidebar-user-info p:first-child { font-size: 0.875rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar-user-info p:last-child { font-size: 0.75rem; color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .sidebar-logout {
+            display: flex; align-items: center; gap: 1rem; margin: 0 1rem; padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-full); color: var(--on-surface); font-weight: 500;
+            font-family: var(--font-headline); transition: all 0.2s; text-decoration: none;
+            font-size: 0.9375rem;
+        }
+        .sidebar-logout:hover { background-color: rgba(168,56,54,0.06); color: var(--error); }
+
+        /* Main Content */
+        .dash-main { margin-left: 280px; flex: 1; min-height: 100vh; }
+
+        .dash-topbar {
+            position: sticky; top: 0; z-index: 40; background: var(--surface);
+            display: flex; justify-content: space-between; align-items: center; padding: 1rem 2.5rem;
+        }
+        .dash-topbar h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.05em; color: var(--primary); }
+        .dash-topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .topbar-avatar {
+            width: 2.5rem; height: 2.5rem; border-radius: 50%;
+            background: var(--primary-fixed); display: flex; align-items: center;
+            justify-content: center; color: white; font-weight: 700;
+            outline: 4px solid var(--surface-container-low);
+        }
+
+        .dash-content { padding: 2rem 2.5rem; max-width: 1280px; }
+
+        /* Page Header */
+        .page-header { margin-bottom: 3rem; }
+        .page-header-label { color: var(--primary); font-weight: 700; letter-spacing: 0.15em; font-size: 0.75rem; text-transform: uppercase; }
+        .page-header h1 { font-size: 3rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1; margin: 0.25rem 0 0.5rem; }
+        .page-header p { color: var(--on-surface-variant); font-size: 1.125rem; font-weight: 500; max-width: 28rem; }
+
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card {
+            background: var(--surface-container-lowest); padding: 1.5rem; border-radius: 1.5rem;
+            box-shadow: 12px 12px 32px rgba(44,52,55,0.04); position: relative; overflow: hidden;
+        }
+        .stat-card-orb {
+            position: absolute; right: -1rem; top: -1rem; width: 6rem; height: 6rem;
+            border-radius: 50%; transition: transform 0.5s;
+        }
+        .stat-card:hover .stat-card-orb { transform: scale(1.5); }
+        .stat-label { color: var(--on-surface-variant); font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .stat-value { font-size: 1.875rem; font-weight: 900; }
+
+        /* File List */
+        .file-section {
+            background: var(--surface-container-low); border-radius: 2rem; padding: 2rem;
+        }
+        .file-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+        .file-section-header h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
+        .search-box {
+            display: flex; align-items: center; gap: 0.75rem; background: var(--surface-container-lowest);
+            padding: 0.5rem 1rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .search-box .material-symbols-outlined { color: var(--on-surface-variant); }
+        .search-box input {
+            background: transparent; border: none; outline: none; font-size: 0.875rem;
+            font-weight: 500; width: 200px; font-family: var(--font-body); color: var(--on-surface);
+        }
+
+        .file-list { display: flex; flex-direction: column; gap: 1rem; }
+        .file-row {
+            background: var(--surface-container-lowest); padding: 1.25rem; border-radius: 1.5rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            transition: all 0.3s; flex-wrap: wrap;
+        }
+        .file-row:hover { background: white; box-shadow: 0 20px 40px rgba(0,0,0,0.04); }
+        .file-info { display: flex; align-items: center; gap: 1.25rem; }
+        .file-icon {
+            width: 3.5rem; height: 3.5rem; border-radius: 1rem; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .file-icon .material-symbols-outlined { font-size: 1.875rem; }
+        .file-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.125rem; }
+        .file-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--on-surface-variant); font-weight: 500; }
+        .role-badge {
+            padding: 0.125rem 0.75rem; border-radius: var(--radius-full);
+            font-size: 0.625rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.1em;
+        }
+        .role-badge.student { background: rgba(0,83,220,0.1); color: var(--primary); }
+        .role-badge.faculty { background: rgba(105,87,129,0.1); color: var(--tertiary); }
+        .role-badge.visitor { background: rgba(62,118,254,0.1); color: var(--primary-fixed); }
+        .role-badge.staff, .role-badge.university { background: rgba(87,95,114,0.1); color: var(--secondary); }
+
+        .file-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center; padding: 4rem 2rem;
+        }
+        .empty-state .material-symbols-outlined { font-size: 4rem; color: var(--outline-variant); margin-bottom: 1rem; }
+        .empty-state h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .empty-state p { color: var(--on-surface-variant); }
+
+        /* Mobile sidebar toggle */
+        .mobile-menu-btn { display: none; }
+        @media (max-width: 1023px) {
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+            .sidebar.open { transform: translateX(0); }
+            .dash-main { margin-left: 0; }
+            .mobile-menu-btn { display: flex; }
+            .sidebar-overlay {
+                position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 49;
+                display: none;
+            }
+            .sidebar-overlay.active { display: block; }
+        }
+
+        /* Footer */
+        .dash-footer {
+            margin-top: 3rem; border-top: 1px solid rgba(172,179,183,0.1);
+            padding: 3rem 2.5rem; display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+        }
+        .dash-footer-secure { display: flex; align-items: center; gap: 1rem; }
+        .dash-footer-secure .material-symbols-outlined { color: var(--primary); font-size: 1.875rem; }
+        .dash-footer-secure p:first-of-type { font-weight: 700; }
+        .dash-footer-secure p:last-of-type { font-size: 0.75rem; color: var(--on-surface-variant); }
+        .dash-footer-links { display: flex; gap: 2rem; }
+        .dash-footer-links a { font-size: 0.875rem; font-weight: 600; color: var(--on-surface-variant); }
+        .dash-footer-links a:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="dash-layout">
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon"><span class="material-symbols-outlined">local_parking</span></div>
+                <div>
+                    <h1 class="text-headline">Smart Parking Pro</h1>
+                    <p>Admin Center</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+                <a href="#" class="sidebar-link"><span class="material-symbols-outlined">folder_open</span><span>Files</span></a>
+            </nav>
+            <div style="margin-top: auto; padding: 0 0.5rem;">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="topbar-avatar" id="sidebarAvatar">AU</div>
+                    <div class="sidebar-user-info">
+                        <p id="sidebarUserName">Admin User</p>
+                        <p id="sidebarUserEmail">admin@example.com</p>
+                    </div>
+                </div>
+                <a href="/auth/logout" class="sidebar-logout"><span class="material-symbols-outlined">logout</span><span>Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="dash-main">
+            <header class="dash-topbar">
+                <div style="display:flex;align-items:center;gap:1rem;">
+                    <button class="btn btn-icon mobile-menu-btn" id="menuBtn"><span class="material-symbols-outlined">menu</span></button>
+                    <h2 class="text-headline">Parking Analytics</h2>
+                </div>
+                <div class="dash-topbar-actions">
+                    <div class="topbar-avatar" id="topbarAvatar">AU</div>
+                </div>
+            </header>
+
+            <div class="dash-content">
+                <!-- Page Header -->
+                <section class="page-header fade-in">
+                    <span class="page-header-label">System Overview</span>
+                    <h1 class="text-headline">Admin Dashboard</h1>
+                    <p>Submitted Requirements for parking permit validation.</p>
+                </section>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid fade-in-delay" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-card-orb" style="background:rgba(0,83,220,0.05);"></div>
+                        <p class="stat-label">Total Submissions</p>
+                        <h3 class="stat-value" id="statTotal">—</h3>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-orb" style="background:rgba(0,83,220,0.05);"></div>
+                        <p class="stat-label">Students</p>
+                        <h3 class="stat-value" id="statStudents">—</h3>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-orb" style="background:rgba(105,87,129,0.05);"></div>
+                        <p class="stat-label">Faculty</p>
+                        <h3 class="stat-value" id="statFaculty">—</h3>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-orb" style="background:rgba(87,95,114,0.05);"></div>
+                        <p class="stat-label">Visitors / Staff</p>
+                        <h3 class="stat-value" id="statOther">—</h3>
+                    </div>
+                </div>
+
+                <!-- File List -->
+                <section class="file-section fade-in-delay-2">
+                    <div class="file-section-header">
+                        <h2 class="text-headline">Recent Files</h2>
+                        <div class="search-box">
+                            <span class="material-symbols-outlined">search</span>
+                            <input type="text" id="searchInput" placeholder="Search by name or role..." />
+                        </div>
+                    </div>
+                    <div class="file-list" id="fileList">
+                        <!-- Files loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="dash-footer">
+                    <div class="dash-footer-secure">
+                        <span class="material-symbols-outlined">verified</span>
+                        <div>
+                            <p>Secure Admin Environment</p>
+                            <p id="footerLoginInfo">Session active</p>
+                        </div>
+                    </div>
+                    <div class="dash-footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner spinner-primary"></div>
+        <p>Loading dashboard...</p>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
